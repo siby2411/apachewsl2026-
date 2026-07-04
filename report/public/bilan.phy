@@ -1,0 +1,51 @@
+<?php
+$page_title = "Bilan Officiel OMEGA 2026";
+require_once __DIR__ . '/../includes/db.php';
+include "layout.php";
+
+// Logique de récupération simplifiée
+$comptes = $pdo->query("SELECT p.compte_id, p.intitule_compte, 
+    SUM(CASE WHEN e.compte_debite_id = p.compte_id THEN e.montant ELSE 0 END) - 
+    SUM(CASE WHEN e.compte_credite_id = p.compte_id THEN e.montant ELSE 0 END) as solde
+    FROM PLAN_COMPTABLE_UEMOA p
+    LEFT JOIN ECRITURES_COMPTABLES e ON (p.compte_id = e.compte_debite_id OR p.compte_id = e.compte_credite_id)
+    GROUP BY p.compte_id HAVING solde != 0")->fetchAll(PDO::FETCH_ASSOC);
+
+$total_actif = 0; $total_passif = 0;
+?>
+
+<div class="form-centered">
+    <h3 class="text-center text-primary mb-4">BILAN FINANCIER AU <?= date('d/m/Y') ?></h3>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card card-omega h-100">
+                <div class="card-header bg-success text-white text-center fw-bold">ACTIF (Emplois)</div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <?php foreach($comptes as $c): if($c['solde'] > 0): $total_actif += $c['solde']; ?>
+                        <tr><td><?= $c['intitule_compte'] ?></td><td class="text-end"><?= number_format($c['solde'], 0, ',', ' ') ?> F</td></tr>
+                        <?php endif; endforeach; ?>
+                    </table>
+                </div>
+                <div class="card-footer bg-light fw-bold d-flex justify-content-between">
+                    <span>TOTAL ACTIF</span><span><?= number_format($total_actif, 0, ',', ' ') ?> F</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card card-omega h-100">
+                <div class="card-header bg-primary text-white text-center fw-bold">PASSIF (Ressources)</div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <?php foreach($comptes as $c): if($c['solde'] < 0): $total_passif += abs($c['solde']); ?>
+                        <tr><td><?= $c['intitule_compte'] ?></td><td class="text-end"><?= number_format(abs($c['solde']), 0, ',', ' ') ?> F</td></tr>
+                        <?php endif; endforeach; ?>
+                    </table>
+                </div>
+                <div class="card-footer bg-light fw-bold d-flex justify-content-between">
+                    <span>TOTAL PASSIF</span><span><?= number_format($total_passif, 0, ',', ' ') ?> F</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
