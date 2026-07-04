@@ -5,7 +5,7 @@ $apps = [
     "Banque" => ["url" => $host . ":8095/", "logo" => "🏦"],
     "PME" => ["url" => $host . ":8100/", "logo" => "🏢"],
     "Gestion Commerciale" => ["url" => $host . ":8101/", "logo" => "📦"],
-    "E-commerce" => ["url" => $host . ":8102/", "logo" => "🛒"],
+    "O'Garage" => ["url" => $host . ":8102/", "logo" => "🛒"],
     "Gestion E-commerciale" => ["url" => $host . ":8103/", "logo" => "💳"],
     "Restauration" => ["url" => $host . ":8104/", "logo" => "🍽️"],
     "Auto" => ["url" => $host . ":8110/", "logo" => "🚘"],
@@ -33,7 +33,7 @@ $apps = [
     "Pizzeria" => ["url" => $host . ":8159/", "logo" => "🍕"],
     "Scooter" => ["url" => $host . ":8160/", "logo" => "🛵"],
     "Parfumerie" => ["url" => $host . ":8161/", "logo" => "✨"],
-    "Cosmétique" => ["url" => $host . ":8162/", "logo" => "🧴"],
+    "Transport" => ["url" => $host . ":8162/", "logo" => "🚚"],
     "Offre Emploi" => ["url" => $host . ":8164/", "logo" => "💼"],
     "Génie Civil" => ["url" => $host . ":8165/", "logo" => "🏗️"]
 ];

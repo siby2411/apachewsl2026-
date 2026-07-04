@@ -1,5 +1,5 @@
 #!/bin/bash
-echo "🚀 DÉPLOIEMENT OMEGA SUITE 2026 (Version Allégée)"
+echo "🚀 DÉPLOIEMENT OMEGA SUITE 2026 (Correction o_garage)"
 service mariadb restart
 pkill -f "php -S"
 
@@ -11,14 +11,18 @@ nohup php -S 0.0.0.0:8080 -t $BASE > /dev/null 2>&1 &
 launch() {
     PORT=$1
     DIR=$2
-    if [[ "$DIR" == "piece_auto" || "$DIR" == "report" || "$DIR" == "ecommerce" ]]; then
+    # o_garage est maintenant lancé à la racine, plus de /public
+    if [[ "$DIR" == "piece_auto" || "$DIR" == "report" ]]; then
         TARGET="$BASE/$DIR/public"
     else
         TARGET="$BASE/$DIR"
     fi
+    
     if [ -d "$TARGET" ]; then
         nohup php -S 0.0.0.0:$PORT -t "$TARGET" > /dev/null 2>&1 &
         echo "  -> [$PORT] $DIR : Lancé"
+    else
+        echo "  -> [$PORT] $DIR : ERREUR (Dossier introuvable)"
     fi
 }
 
@@ -27,7 +31,7 @@ launch 8094 "ingenierie"
 launch 8095 "banque"
 launch 8100 "pme"
 launch 8101 "gestion_commerciale"
-launch 8102 "ecommerce"
+launch 8102 "o_garage"
 launch 8103 "gestion_ecommerciale"
 launch 8104 "restau"
 launch 8110 "auto"
@@ -55,7 +59,7 @@ launch 8158 "fitness"
 launch 8159 "pizzeria"
 launch 8160 "scooter"
 launch 8161 "parfumerie"
-launch 8162 "cosmetique"
+launch 8162 "transport"
 launch 8164 "offre_emploi"
 launch 8165 "genie_civil"
 
