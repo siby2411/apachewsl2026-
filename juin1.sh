@@ -1,39 +1,30 @@
 #!/bin/bash
-echo "🚀 DÉPLOIEMENT OMEGA SUITE 2026 - FLOTTE COMPLÈTE"
+echo "🚀 DÉPLOIEMENT OMEGA SUITE 2026 (Version Allégée)"
 service mariadb restart
 pkill -f "php -S"
 
 BASE="/root/shared/htdocs/apachewsl2026"
 
-# 1. Lancement du Serveur Principal
+# Lancement Serveur Principal
 nohup php -S 0.0.0.0:8080 -t $BASE > /dev/null 2>&1 &
-echo "  -> [Port 8080] Accueil Suite : Lancé"
 
-# Fonction de lancement
 launch() {
     PORT=$1
     DIR=$2
-    # Gestion du répertoire /public pour les applications spécifiques
     if [[ "$DIR" == "piece_auto" || "$DIR" == "report" || "$DIR" == "ecommerce" ]]; then
         TARGET="$BASE/$DIR/public"
     else
         TARGET="$BASE/$DIR"
     fi
-
     if [ -d "$TARGET" ]; then
         nohup php -S 0.0.0.0:$PORT -t "$TARGET" > /dev/null 2>&1 &
         echo "  -> [$PORT] $DIR : Lancé"
-    else
-        echo "  -> [$PORT] $DIR : ERREUR (Dossier introuvable)"
     fi
 }
 
 # --- LISTE DES APPLICATIONS ---
 launch 8094 "ingenierie"
 launch 8095 "banque"
-launch 8096 "syscohada"
-launch 8097 "syscoa"
-launch 8098 "gestion_previsionnelle"
 launch 8100 "pme"
 launch 8101 "gestion_commerciale"
 launch 8102 "ecommerce"

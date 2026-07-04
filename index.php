@@ -3,9 +3,6 @@ $host = "http://localhost";
 $apps = [
     "Ingénierie" => ["url" => $host . ":8094/", "logo" => "🔧"],
     "Banque" => ["url" => $host . ":8095/", "logo" => "🏦"],
-    "Syscohada" => ["url" => $host . ":8096/", "logo" => "⚖️"],
-    "Syscoa" => ["url" => $host . ":8097/", "logo" => "📊"],
-    "Gestion Prévisionnelle" => ["url" => $host . ":8098/", "logo" => "📈"],
     "PME" => ["url" => $host . ":8100/", "logo" => "🏢"],
     "Gestion Commerciale" => ["url" => $host . ":8101/", "logo" => "📦"],
     "E-commerce" => ["url" => $host . ":8102/", "logo" => "🛒"],
@@ -47,10 +44,7 @@ $apps = [
     <meta charset="UTF-8">
     <title>OMEGA Suite 2026</title>
     <link href="/assets/bootstrap/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body { background: #212529; color: white; }
-        .card:hover { transform: scale(1.05); transition: 0.2s; }
-    </style>
+    <style>body { background: #212529; color: white; } .card:hover { transform: scale(1.05); transition: 0.2s; }</style>
 </head>
 <body>
     <div class="container mt-5">
