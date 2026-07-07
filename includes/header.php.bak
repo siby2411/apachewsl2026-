@@ -1,0 +1,42 @@
+<div class="omega-header">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <div class="omega-brand">
+                    <div class="omega-logo">
+                        <i class="fas fa-store"></i> <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="omega-title">
+                        <h1>Oméga informatique CONSULTING</h1>
+                        <h2>Gestion Portail E-Commerce</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-5 text-end">
+                <div class="consultant-info">
+                    <span>Mohamed Siby - Consultant</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="omega-nav">
+            <a href="/index.php">Dashboard</a>
+            <a href="/produits/liste.php">Produits</a>
+            <a href="/commandes/ajouter.php">Factures</a>
+            <a href="/commandes_fournisseur/ajouter.php">Achats</a>
+            <a href="/clients/liste.php">Clients</a>
+            <a href="/fournisseurs/liste.php">Fournisseurs</a>
+            <a href="/logout.php" style="color:#ff6b6b; font-weight:bold;">Déconnexion</a>
+        </div>
+    </div>
+</div>
+
+<style>
+.omega-header { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: white; padding: 20px 0; border-bottom: 3px solid #ff6b6b; }
+.omega-nav { display: flex; justify-content: center; gap: 25px; margin-top: 20px; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 8px; }
+.omega-nav a { color: white; text-decoration: none; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+.omega-nav a:hover { color: #ffd93d; }
+.omega-brand { display: flex; align-items: center; gap: 20px; }
+.omega-logo { font-size: 2rem; background: rgba(255,107,107,0.2); padding: 10px; border-radius: 15px; }
+.consultant-info { background: #ff6b6b; padding: 8px 15px; border-radius: 10px; display: inline-block; }
+</style>
